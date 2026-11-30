@@ -21,8 +21,8 @@ jobs:
     - name: Publish to S3
       run: |
         cd frontend
-        ../.venv/bin/aws --endpoint-url http://localhost:4566 s3 rm s3://notes-frontend-bucket --recursive || true
-        ../.venv/bin/aws --endpoint-url http://localhost:4566 s3 cp dist/ s3://notes-frontend-bucket --recursive
+        /home/bulat/notes-serverless/.venv/bin/aws --endpoint-url http://localhost:4566 s3 rm s3://notes-frontend-bucket --recursive || true
+        /home/bulat/notes-serverless/.venv/bin/aws --endpoint-url http://localhost:4566 s3 cp dist/ s3://notes-frontend-bucket --recursive
 
     - name: Verify
       run: |
