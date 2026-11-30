@@ -8,6 +8,11 @@ jobs:
   build-and-deploy:
     runs-on: [self-hosted, frontend]
     
+    env:
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+      AWS_DEFAULT_REGION: us-east-1
+
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
