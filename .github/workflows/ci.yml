@@ -1,0 +1,30 @@
+name: Build and Deploy Frontend
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-and-deploy:
+    runs-on: [self-hosted, frontend]
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Build frontend
+      run: |
+        cd frontend
+        npm ci
+        VITE_REDIRECT_URI="http://localhost:4566/notes-frontend-bucket/callback.html" npm run build -- --base=/notes-frontend-bucket/
+
+    - name: Publish to S3
+      run: |
+        cd frontend
+        ../.venv/bin/aws --endpoint-url http://localhost:4566 s3 rm s3://notes-frontend-bucket --recursive || true
+        ../.venv/bin/aws --endpoint-url http://localhost:4566 s3 cp dist/ s3://notes-frontend-bucket --recursive
+
+    - name: Verify
+      run: |
+        curl -f http://localhost:4566/notes-frontend-bucket/index.html
+        curl -f http://localhost:4566/notes-frontend-bucket/callback.html
