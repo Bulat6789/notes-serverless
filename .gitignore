@@ -1,0 +1,10 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+.terraformrc
+.venv/
+frontend/node_modules/
+frontend/dist/
+.env
+.env.*
